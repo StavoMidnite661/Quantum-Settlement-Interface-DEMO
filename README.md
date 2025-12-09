@@ -30,20 +30,25 @@ The dashboard is your main command center for monitoring payments. Upon first la
 
 -   **Settlement Overview:** At the top, you'll find key statistics: Total transactions, Pending, Processing, Settled, and Failed. A progress bar visualizes the percentage of settled transactions.
 -   **AI Sentinel:** An integrated AI analyst that provides automated insights and allows you to ask natural language questions about the transaction data.
--   **Live Contract Listener:** A targeted tool to listen for specific `BurnForPurchase` events from one or more smart contracts.
+-   **Advanced Blockchain Interface:** A comprehensive real-world blockchain monitoring tool that allows you to monitor multiple contracts simultaneously, with detailed event visualization and management features.
 -   **Filter & Search Controls:** A powerful set of tools to refine the list of displayed payments.
 -   **Payments Grid:** The main area where individual payment cards are displayed.
 
 ### 3.2. Monitoring Live Payments (`BurnForPurchase` Events)
 
-The "Live Contract Listener" is designed to parse specific payment events from your contracts and display them as structured payment cards on the dashboard.
+The "Advanced Blockchain Interface" is designed to parse specific payment events from your contracts and display them as structured payment cards on the dashboard.
 
-1.  **Navigate** to the "Live Contract Listener" section on the dashboard.
-2.  **Enter Contract Addresses:** In the input field, paste the Ethereum address(es) of the smart contracts you wish to monitor. If you have multiple, separate them with commas.
-3.  **Start Listening:** Click the **"Start Listening"** button.
-4.  **Observe:** The listener is now active. When any of the specified contracts emit a `BurnForPurchase` event, it will be automatically parsed and will appear as a new card in the payments grid below. The card will be marked with a "Live" tag.
+1.  **Navigate** to the "Advanced Blockchain Interface" section on the dashboard.
+2.  **Enter Contract Details:** In the form, provide:
+    - **Contract Name:** A friendly name to identify the contract
+    - **Contract Address:** The Ethereum address of the smart contract you wish to monitor
+    - **RPC URL:** The RPC endpoint for the network the contract is on (e.g., from Alchemy, Infura, or a public RPC)
+    - **Contract ABI:** The full Application Binary Interface (ABI) of the contract, in JSON format
+3.  **Add Contract:** Click the **"Add Contract"** button to add it to your monitoring list
+4.  **Start Monitoring:** Click the **"Start"** button next to the contract to begin listening for events
+5.  **Observe:** The listener is now active. When any of the specified contracts emit events, they will be automatically parsed and will appear as new cards in the payments grid below (for `BurnForPurchase` events) or in the event feed (for all other events). The contract will be marked with a "Live" indicator.
 
-To stop monitoring, simply click the **"Stop Listening"** button.
+To stop monitoring, simply click the **"Stop"** button next to the contract.
 
 ### 3.3. Interacting with Payments
 
@@ -67,31 +72,35 @@ The AI will analyze the current dataset on the dashboard and provide a concise a
 
 ---
 
-## 4. Monitored Contracts (Generic Event Feed)
+## 4. Advanced Blockchain Interface (Real-World Monitoring)
 
-While the dashboard is specialized for payment events, the "Monitored Contracts" tab provides a powerful, generic event listener for *any* event from *any* smart contract. This is ideal for developers and operators who need to debug or monitor a wider range of contract activities.
+The "Advanced Blockchain Interface" provides a comprehensive real-world blockchain monitoring experience with the following features:
 
-### 4.1. Adding a Contract
+### 4.1. Contract Management
 
-1.  **Navigate** to the "Monitored Contracts" tab.
-2.  **Fill in the Form:**
-    -   **Friendly Name:** A name for you to easily identify the contract (e.g., "Treasury V2").
-    -   **Network RPC URL:** The RPC endpoint for the network the contract is on (e.g., from Alchemy, Infura, or a public RPC).
-    -   **Contract Address:** The `0x...` address of the smart contract.
-    -   **Contract ABI:** The full Application Binary Interface (ABI) of the contract, in JSON format. This is required to decode the event data.
-3.  **Add & Monitor:** Click the **"Add & Monitor Contract"** button.
+1.  **Add Contract:** Fill in the contract details in the form and click "Add Contract"
+2.  **Start/Stop Monitoring:** Toggle monitoring status for each contract individually
+3.  **Remove Contracts:** Remove contracts from your monitoring list using the trash icon
+4.  **Persistence:** Your monitored contracts are saved in browser's local storage and persist between sessions
 
-The contract will now appear in the "Currently Monitored" list. The application will immediately start listening for events.
+### 4.2. Event Visualization
 
-### 4.2. The Live Event Feed
+-   **Real-Time Updates:** As soon as any event is emitted by any of your monitored contracts, it will appear in the "Live Event Feed" on the dashboard
+-   **View Event Data:** Each event card shows the contract name, event name, and timestamp. You can click "Show Data" to expand the view and see the full, decoded event arguments with syntax highlighting
+-   **Etherscan Link:** Click the transaction hash to view the transaction directly on a block explorer like Etherscan
+-   **Event Counting:** Each contract displays the total number of events received
 
--   **Real-Time Updates:** As soon as any event is emitted by any of your monitored contracts, it will appear at the top of the "Live Event Feed" on the right.
--   **View Event Data:** Each event card shows the contract name, event name, and timestamp. You can click "Show Data" to expand the view and see the full, decoded event arguments.
--   **Etherscan Link:** Click the transaction hash to view the transaction directly on a block explorer like Etherscan.
+### 4.3. Network Management
 
-### 4.3. Managing Contracts
+-   **Connectivity Testing:** Use the "Check Connectivity" button to verify RPC endpoint connectivity
+-   **Error Handling:** Comprehensive error notifications for connection and parsing issues
+-   **Status Indicators:** Visual indicators show active monitoring status
 
-To remove a contract from the monitoring list, simply click the trash can icon next to its name in the "Currently Monitored" list. The application will stop listening for its events. Your list of monitored contracts is saved in your browser's local storage, so it will persist between sessions.
+### 4.4. Payment Integration
+
+-   **Automatic Parsing:** `BurnForPurchase` events are automatically parsed as payment transactions
+-   **Dashboard Integration:** Payment events appear as cards in the main dashboard grid
+-   **Toast Notifications:** Real-time notifications when new events are detected
 
 ---
 

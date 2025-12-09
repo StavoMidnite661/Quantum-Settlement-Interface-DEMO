@@ -5,9 +5,10 @@ import { WalletProvider } from './contexts/WalletContext';
 import { MonitoredContracts } from './components/MonitoredContracts';
 import { ToastProvider } from './contexts/ToastContext';
 import { ToastContainer } from './components/Toast';
+import RealWorldInterfaceDemo from './RealWorldInterfaceDemo';
 
 const App: React.FC = () => {
-  const [view, setView] = useState<'dashboard' | 'contracts'>('dashboard');
+  const [view, setView] = useState<'dashboard' | 'contracts' | 'realworld'>('dashboard');
 
   return (
     <WalletProvider>
@@ -22,6 +23,7 @@ const App: React.FC = () => {
             <main className="container mx-auto px-4 py-8">
               {view === 'dashboard' && <PaymentDashboard />}
               {view === 'contracts' && <MonitoredContracts />}
+              {view === 'realworld' && <RealWorldInterfaceDemo />}
             </main>
           </div>
           <ToastContainer />

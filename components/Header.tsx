@@ -25,12 +25,12 @@ const WalletConnect: React.FC = () => {
 };
 
 interface HeaderProps {
-  activeView: 'dashboard' | 'contracts';
-  onNavigate: (view: 'dashboard' | 'contracts') => void;
+  activeView: 'dashboard' | 'contracts' | 'realworld';
+  onNavigate: (view: 'dashboard' | 'contracts' | 'realworld') => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
-  const getTabClass = (viewName: 'dashboard' | 'contracts') => {
+  const getTabClass = (viewName: 'dashboard' | 'contracts' | 'realworld') => {
     return activeView === viewName
       ? 'border-cyan-500 text-cyan-400'
       : 'border-transparent text-slate-400 hover:text-slate-100 hover:border-slate-500';
@@ -65,6 +65,12 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
             className={`px-1 py-3 text-sm font-semibold border-b-2 transition-colors ${getTabClass('contracts')}`}
           >
             Monitored Contracts
+          </button>
+          <button
+            onClick={() => onNavigate('realworld')}
+            className={`px-1 py-3 text-sm font-semibold border-b-2 transition-colors ${getTabClass('realworld')}`}
+          >
+            Real-world Interface
           </button>
         </nav>
       </div>
