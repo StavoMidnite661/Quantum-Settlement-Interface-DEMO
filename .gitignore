@@ -1,13 +1,6 @@
-```gitignore
-# Dependencies
-node_modules/
-
-# Editor/IDE files
-.vscode/
-.idea/
-*.swp
-*.swo
-*.tmp
+```
+# Compressed files
+*.tar.gz
 
 # Environment
 .env
@@ -17,61 +10,37 @@ node_modules/
 # Logs
 *.log
 
-# Build artifacts
-dist/
-build/
-*.js
-*.ts
-*.tsx
-*.jsx
+# Temporary files
+*.tmp
+*.swp
+*.swo
 
-# Coverage
-coverage/
-htmlcov/
-*.coverage
+# Editors
+.vscode/
+.idea/
 
-# Python
+# Dependencies
+node_modules/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-.Python
-env/
 venv/
 .venv/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.log
-.gitattributes
-.pytest_cache/
-.mypy_cache/
-.hypothesis/
-
-# Compiled and build artifacts
-*.o
-*.obj
-*.exe
-*.dll
-*.so
-*.a
-*.out
+.env
+.env.local
+*.env.*
+dist/
+build/
 target/
 .gradle/
+.mypy_cache/
+.pytest_cache/
+coverage/
+htmlcov/
+.coverage
 
 # System files
 .DS_Store
 Thumbs.db
-```
-
-Wait, let me reconsider this. Looking at the added files, they are all source code files (.tsx, .md) and there are no build artifacts, dependency directories, or temporary files in the changes. The current .gitignore only contains `*.log` which is a reasonable rule to preserve, but since there are no actual artifacts to ignore from the change list, I should output nothing.
-
-```gitignore
-*.log
 ```
