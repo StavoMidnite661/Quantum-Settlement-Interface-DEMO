@@ -6,6 +6,7 @@ import { PaymentDetailModal } from './PaymentDetailModal';
 import UserProfile from './UserProfile';
 import { AISentinel } from './AISentinel';
 import { ContractListener } from './ContractListener';
+import { AdvancedBlockchainInterface } from './AdvancedBlockchainInterface';
 import { useToast } from '../contexts/ToastContext';
 import { generateInitialMockData, generateMockPayment } from '../utils/mockData';
 import { LedgerVisualizer } from './LedgerVisualizer';
@@ -130,7 +131,7 @@ export const PaymentDashboard: React.FC = () => {
             </div>
         </div>
 
-        <ContractListener onNewPayment={handleNewPayment} />
+        <AdvancedBlockchainInterface onNewPayment={handleNewPayment} />
         
         <div>
         <FilterControls 
